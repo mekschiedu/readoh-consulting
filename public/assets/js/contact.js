@@ -29,6 +29,12 @@
     var errors = validate(v);
     if (Object.keys(errors).length) return F.showErrors(form, errors);
     F.clearErrors(form);
+    if (document.documentElement.hasAttribute('data-static-preview')) {
+      status.textContent = "This preview can't send messages yet. To get in touch, email ben@readoh.co.uk.";
+      status.setAttribute('tabindex', '-1');
+      status.focus();
+      return;
+    }
     var button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     status.textContent = 'Sending…';

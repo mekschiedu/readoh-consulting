@@ -12,6 +12,11 @@ python tools/build-images.py   # header icon and 1200x630 share image, from bran
 
 No dependencies: Node 20+ only.
 
+**Live preview:** https://mekschiedu.github.io/readoh-consulting/ is published by
+`.github/workflows/pages.yml` on every push to `main`. GitHub Pages has no server, so in the preview the booking
+calendar uses the standard availability rules in the browser, and the booking and contact forms validate but
+don't send anything (a notice on those pages says so). Run `npm start` for the full flow.
+
 ## How it fits together
 
 - `src/pages/*.js`: one file per page, holding the spec's copy word for word. `src/content/services.js` holds the

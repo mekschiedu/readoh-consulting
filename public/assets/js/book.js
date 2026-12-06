@@ -17,6 +17,8 @@
   var status = document.getElementById('form-status');
   var success = document.getElementById('form-success');
   var phone = window.matchMedia('(max-width: 767px)');
+  // Static preview (GitHub Pages): no API, so availability follows the standard rules in the browser and nothing is sent.
+  var STATIC = document.documentElement.hasAttribute('data-static-preview');
 
   // A hidden field carries the chosen start time, so validation can point at the slot step.
   var startInput = document.createElement('input');
@@ -51,8 +53,11 @@
     wrap.innerHTML = '<div class="skeleton" aria-hidden="true"></div>';
     empty.hidden = true;
     title.textContent = fMonth.format(new Date(Date.UTC(+state.month.slice(0, 4), +state.month.slice(5) - 1, 1)));
-    return fetch('/api/availability?callType=' + state.callType + '&month=' + state.month)
-      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    var request = STATIC
+      ? Promise.resolve(previewAvailability(state.callType, state.month))
+      : fetch('/api/availability?callType=' + state.callType + '&month=' + state.month)
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); });
+    return request
       .then(function (data) {
         state.data = data;
         prev.disabled = state.month <= data.minMonth;
@@ -71,6 +76,33 @@
         status.textContent = 'Something went wrong loading my availability. Please try again or email ben@readoh.co.uk.';
         status.classList.add('is-error');
       });
+  }
+
+  // Mon-Fri 09:00-17:30 UK time, 30-minute steps, 24 hours' notice, 6 weeks ahead: the same rules as the server.
+  function londonToUtc(y, mo, d, h, mi) {
+    var guess = Date.UTC(y, mo - 1, d, h, mi);
+    var p = {};
+    fmt({ year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(guess)).forEach(function (x) { p[x.type] = +x.value; });
+    return new Date(guess - (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - guess));
+  }
+  function previewAvailability(callType, month) {
+    var len = callType === 'discussion_45' ? 45 : 30;
+    var now = Date.now(), earliest = now + 864e5, latest = now + 42 * 864e5;
+    var y = +month.slice(0, 4), mo = +month.slice(5);
+    var days = {};
+    var count = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    for (var d = 1; d <= count; d++) {
+      var dow = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
+      if (dow === 0 || dow === 6) continue;
+      var key = month + '-' + String(d).padStart(2, '0');
+      for (var m = 9 * 60; m + len <= 17 * 60 + 30; m += 30) {
+        var s = londonToUtc(y, mo, d, Math.floor(m / 60), m % 60);
+        if (+s >= earliest && +s <= latest) (days[key] = days[key] || []).push(s.toISOString());
+      }
+    }
+    var monthOf = function (t) { var p = {}; fmt({ year: 'numeric', month: '2-digit' }).formatToParts(new Date(t)).forEach(function (x) { p[x.type] = x.value; }); return p.year + '-' + p.month; };
+    return { month: month, days: days, minMonth: monthOf(now), maxMonth: monthOf(latest) };
   }
 
   function render() {
@@ -265,6 +297,12 @@
     if (Object.keys(errors).length) return F.showErrors(form, errors, { startUtc: 'slot-step' });
     F.clearErrors(form);
     var button = form.querySelector('button[type="submit"]');
+    if (STATIC) {
+      status.textContent = "This preview can't send requests yet. To book a call, email ben@readoh.co.uk with the time you chose.";
+      status.setAttribute('tabindex', '-1');
+      status.focus();
+      return;
+    }
     button.disabled = true;
     status.textContent = 'Sending your request…';
     F.postJson('/api/bookings', v).then(function (r) {

@@ -1,10 +1,10 @@
 /* Readoh Consulting Services. Design system from the website spec (Section 4) and the Readoh Device Resolutions
    standard: mobile-first, tablet at 768 px, laptop at 1200 px. */
 
-@font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; font-display: swap; src: url("/assets/fonts/poppins-500.woff2") format("woff2"); }
-@font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; font-display: swap; src: url("/assets/fonts/poppins-600.woff2") format("woff2"); }
-@font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; font-display: swap; src: url("/assets/fonts/poppins-700.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 400 600; font-style: normal; font-display: swap; src: url("/assets/fonts/inter-latin-var.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/poppins-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400 600; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-var.woff2") format("woff2"); }
 
 :root {
   --navy: #0f172a;
@@ -592,3 +592,11 @@ input[type="radio"], input[type="checkbox"] { width: 22px; height: 22px; margin:
 /* Grid and flex children may shrink below their content (the phone date scroller scrolls inside its card). */
 .picker > *, .booking > *, .book-step, .cal-grid-wrap { min-width: 0; }
 @media (max-width: 767px) { .cal-legend { display: none; } }
+
+/* Static preview notice on /book and /contact (GitHub Pages build only) */
+.preview-note {
+  display: flex; gap: 10px; align-items: flex-start; margin: 24px 0 0; padding: 14px 18px; max-width: none;
+  border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 12px; background: rgba(251, 191, 36, 0.08); color: var(--white);
+}
+.preview-note .icon { color: var(--warning); width: 22px; height: 22px; margin-top: 1px; }
+.preview-note a { color: var(--warning); }

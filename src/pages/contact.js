@@ -6,6 +6,7 @@ module.exports = {
   title: 'Contact Ben Chiedu | Readoh Consulting Services',
   description: 'Need interim delivery cover, a delivery health check or agile coaching? Get in touch or book a call.',
   scripts: ['/assets/js/forms.js', '/assets/js/contact.js'],
+  previewNote: `This is a preview of the site. The form isn't sent yet. To get in touch now, email <a href="mailto:ben@readoh.co.uk">ben@readoh.co.uk</a>.`,
   body: c => `
     <section class="page-head glow" aria-labelledby="page-title">
       <div class="container narrow-left">

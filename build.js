@@ -8,6 +8,12 @@ const ROOT = __dirname;
 const OUT = path.join(ROOT, 'public');
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
 
+// Static preview (GitHub Pages): BASE_PATH=/readoh-consulting STATIC_PREVIEW=1 node build.js
+// Root-relative links get the base path, and the booking and contact forms run without the API.
+const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
+const STATIC = process.env.STATIC_PREVIEW === '1';
+const withBase = html => BASE ? html.replace(/(href|src)="\/(?!\/)/g, `$1="${BASE}/`) : html;
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- Helpers shared by every page ----------
@@ -78,7 +84,7 @@ function layout(page, body) {
     ? `\n  <script defer data-domain="${config.plausibleDomain}" src="https://plausible.io/js/script.js"></script>` : '';
   const scripts = (page.scripts || []).map(s => `\n  <script src="${s}" defer></script>`).join('');
   return `<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB"${STATIC ? ` data-static-preview data-base="${BASE}"` : ''}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -141,7 +147,8 @@ function layout(page, body) {
     <a class="btn btn-primary btn-block" href="/book" data-event="book_call_click" data-location="drawer">Book a call</a>
   </div>
 
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1">${STATIC && page.previewNote ? `
+    <div class="container"><p class="preview-note" role="note">${icon('alert-circle')}<span>${page.previewNote}</span></p></div>` : ''}
 ${body}
   </main>
 
@@ -208,7 +215,7 @@ const pagesDir = path.join(ROOT, 'src', 'pages');
 const pages = fs.readdirSync(pagesDir).filter(f => f.endsWith('.js')).map(f => require(path.join(pagesDir, f)));
 const sitemap = [];
 for (const page of pages) {
-  const html = layout(page, page.body(c));
+  const html = withBase(layout(page, page.body(c)));
   const file = outFile(page.path);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
@@ -227,11 +234,11 @@ Disallow: /api/
 Sitemap: ${config.siteUrl}/sitemap.xml
 `);
 fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({
-  name: 'Readoh Consulting Services', short_name: 'Readoh', start_url: '/', display: 'standalone',
+  name: 'Readoh Consulting Services', short_name: 'Readoh', start_url: BASE + '/', display: 'standalone',
   background_color: '#0f172a', theme_color: '#0f172a',
   icons: [
-    { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
-    { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+    { src: BASE + '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+    { src: BASE + '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
   ],
 }, null, 2) + '\n');
 console.log('wrote sitemap.xml, robots.txt, site.webmanifest');
