@@ -1,0 +1,103 @@
+// Home: the positioning page. Section order is fixed by the spec (Section 6).
+const { areas, models } = require('../content/services');
+const { personLd, orgLd, servicesLd } = require('../content/structured-data');
+
+module.exports = {
+  path: '/',
+  nav: 'home',
+  bottomBar: true,
+  title: 'Ben Chiedu | Senior Delivery Manager | Readoh Consulting',
+  description: 'Interim delivery management, release assurance and agile coaching for technology, public sector and financial services. Inside or outside IR35.',
+  jsonld: { '@context': 'https://schema.org', '@graph': [personLd, orgLd, ...servicesLd] },
+  body: c => `
+    <section class="hero glow" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Ben Chiedu &middot; Senior Delivery Manager, NHS Business Services Authority (NHSBSA)</p>
+          <h1 id="hero-title" class="display">Delivery leadership that turns business priorities into predictable outcomes.</h1>
+          <p class="lead">Interim delivery management, release and delivery assurance, and agile coaching for technology, public sector and financial services programmes.</p>
+          <div class="button-row">
+            ${c.bookButton('Book a 30-minute intro call', 'home-hero')}
+            <a class="btn btn-secondary" href="/services">View services</a>
+          </div>
+          <p class="availability">${c.ir35Badge()}<span>${c.availableFrom()}</span><span>Day rate on request</span></p>
+        </div>
+        <div class="hero-media">
+          ${headshot(c, 460)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="glance-title">
+      <div class="container">
+        <h2 id="glance-title" class="visually-hidden">At a glance</h2>
+        <ul class="stats">
+          <li class="stat"><span class="stat-num">12+</span><span class="stat-label">years in product, project and agile delivery</span></li>
+          <li class="stat"><span class="stat-num">3</span><span class="stat-label">agile frameworks applied in practice: Scrum, Kanban and SAFe</span></li>
+          <li class="stat"><span class="stat-num">2</span><span class="stat-label">regulated sectors: UK financial services and NHS public services</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="intro-title">
+      <div class="container narrow">
+        <h2 id="intro-title">Practical, data-informed delivery</h2>
+        <p class="lead">I'm Ben Chiedu, a Senior Delivery Manager based in Salford. For more than 12 years I've led product, project and agile delivery across technology, the public sector and financial services, from NHS digital services used by hundreds of thousands of people every day to a major UK bank's data platform. I focus on predictability and the value delivered rather than on activity: clear plans, honest forecasts, early escalation and teams that keep improving after I leave.</p>
+        <p>I work as a sole contractor, so the person you speak to is the person who does the work.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title">Eight services across four areas</h2>
+        <p class="lead section-lead">Each can be delivered as an interim role, a fixed-scope engagement or ongoing advisory support.</p>
+        <ul class="area-grid">
+          ${areas.map(a => `<li class="card area-card">
+            <h3>${a.name}</h3>
+            <ul class="link-list">
+              ${a.services.map(s => `<li><a href="/services#${s.id}">${c.icon(s.icon)}<span>${s.title}</span></a></li>`).join('\n              ')}
+            </ul>
+          </li>`).join('\n          ')}
+        </ul>
+        <p class="more-link"><a href="/services">Explore all services${c.icon('arrow-right')}</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="proof-title">
+      <div class="container">
+        <h2 id="proof-title">Results I've delivered</h2>
+        <ul class="proof-grid">
+          <li class="card proof-card"><span class="proof-num">90%</span><p>adoption within 8 weeks of go-live for a national service used by hundreds of thousands of citizens daily.</p></li>
+          <li class="card proof-card"><span class="proof-num">12</span><p>major releases on schedule over 18 months across two concurrent product teams and an external supplier.</p></li>
+          <li class="card proof-card"><span class="proof-num" aria-hidden="true">75% &rarr; 95%</span><p>Sprint goal achievement from 75% to 95%, with lead time cut by 30%, after taking three teams to agile in two months.</p></li>
+          <li class="card proof-card"><span class="proof-num">30%</span><p>lower infrastructure costs and zero critical incidents on a major UK bank's move from on-premises Hadoop to Google Cloud.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ways-title">
+      <div class="container">
+        <h2 id="ways-title">How I can work with you</h2>
+        <ol class="model-grid">
+          ${models.map(([n, t, d]) => `<li class="card model-card"><span class="step-num">${n}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n          ')}
+        </ol>
+        <p class="more-link"><a href="/how-it-works">See how I work${c.icon('arrow-right')}</a></p>
+      </div>
+    </section>
+
+    <section class="section cta-band glow" aria-labelledby="cta-title">
+      <div class="container narrow center">
+        <h2 id="cta-title">Need a steady hand on a programme?</h2>
+        <p class="lead">Tell me what you're delivering and where it's stuck. A 30-minute intro call is a no-obligation conversation about what would help.</p>
+        <p class="button-row center">${c.bookButton('Book a 30-minute intro call', 'home-cta')}<span class="or">or email ${c.emailLink()}</span></p>
+      </div>
+    </section>`,
+};
+
+function headshot(c, size) {
+  if (c.config.headshot) {
+    return `<img class="headshot" src="${c.config.headshot}" alt="Ben Chiedu" width="${size}" height="${size}" fetchpriority="high">`;
+  }
+  return `<div class="headshot headshot-placeholder" role="img" aria-label="Ben Chiedu (headshot to be supplied)">${c.icon('user')}<span>[Headshot: to be supplied]</span></div>`;
+}
+module.exports.headshot = headshot;

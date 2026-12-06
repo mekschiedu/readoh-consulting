@@ -1,0 +1,16 @@
+{
+  "_readme": "Facts the spec leaves open (Section 15). null means 'not confirmed yet': the site shows the spec's [square-bracket placeholder] instead. Fill these in and run `npm run build`.",
+  "siteUrl": "https://www.readoh.co.uk",
+  "email": "ben@readoh.co.uk",
+  "phone": null,
+  "linkedinUrl": null,
+  "academyUrl": null,
+  "academyUrlForStaging": "http://localhost:8000/",
+  "availableFrom": null,
+  "travel": null,
+  "brochureUrl": null,
+  "legalEntity": null,
+  "retention": null,
+  "headshot": null,
+  "plausibleDomain": null
+}

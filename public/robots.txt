@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /approve
+Disallow: /api/
+Sitemap: https://www.readoh.co.uk/sitemap.xml
