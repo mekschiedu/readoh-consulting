@@ -20,6 +20,7 @@ module.exports = {
   path: '/how-it-works',
   nav: 'how',
   bottomBar: true,
+  semantic: true,
   title: 'How I Work: Understand, Plan, Deliver, Embed | Readoh',
   description: 'My four-step approach to predictable delivery, and how to book a 30-minute intro call with me.',
   body: c => `
@@ -60,9 +61,9 @@ module.exports = {
           <h3>What the numbers looked like</h3>
           <p class="muted">Taking three product teams at a large UK bank to agile delivery in two months:</p>
           <ul class="stats">
-            <li class="stat"><span class="stat-num">75% &rarr; 95%</span><span class="stat-label">sprint goal achievement</span></li>
-            <li class="stat"><span class="stat-num">30%</span><span class="stat-label">shorter lead time</span></li>
-            <li class="stat"><span class="stat-num">25%</span><span class="stat-label">better multi-squad delivery timelines</span></li>
+            <li class="stat"><i class="bullseye icon" aria-hidden="true"></i><span class="stat-num">75% &rarr; 95%</span><span class="stat-label">sprint goal achievement</span><div class="before-after" aria-hidden="true"><span>Before</span><div class="ui tiny progress is-before"><div class="bar w-75"></div></div><span>75%</span><span>After</span><div class="ui tiny progress"><div class="bar w-95"></div></div><span>95%</span></div></li>
+            <li class="stat"><i class="clock outline icon" aria-hidden="true"></i><span class="stat-num">30%</span><span class="stat-label">shorter lead time</span><div class="before-after" aria-hidden="true"><span>Before</span><div class="ui tiny progress is-before"><div class="bar w-100"></div></div><span>100%</span><span>After</span><div class="ui tiny progress"><div class="bar w-70"></div></div><span>70%</span></div></li>
+            <li class="stat"><i class="tasks icon" aria-hidden="true"></i><span class="stat-num">25%</span><span class="stat-label">better multi-squad delivery timelines</span></li>
           </ul>
         </div>
       </div>

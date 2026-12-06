@@ -6,6 +6,7 @@ module.exports = {
   path: '/',
   nav: 'home',
   bottomBar: true,
+  semantic: true,
   title: 'Ben Chiedu | Senior Delivery Manager | Readoh Consulting',
   description: 'Interim delivery management, release assurance and agile coaching for technology, public sector and financial services. Inside or outside IR35.',
   jsonld: { '@context': 'https://schema.org', '@graph': [personLd, orgLd, ...servicesLd] },
@@ -32,9 +33,9 @@ module.exports = {
       <div class="container">
         <h2 id="glance-title" class="visually-hidden">At a glance</h2>
         <ul class="stats">
-          <li class="stat"><span class="stat-num">12+</span><span class="stat-label">years in product, project and agile delivery</span></li>
-          <li class="stat"><span class="stat-num">3</span><span class="stat-label">agile frameworks applied in practice: Scrum, Kanban and SAFe</span></li>
-          <li class="stat"><span class="stat-num">2</span><span class="stat-label">regulated sectors: UK financial services and NHS public services</span></li>
+          <li class="stat"><i class="calendar alternate outline icon" aria-hidden="true"></i><span class="stat-num">12+</span><span class="stat-label">years in product, project and agile delivery</span></li>
+          <li class="stat"><i class="sync icon" aria-hidden="true"></i><span class="stat-num">3</span><span class="stat-label">agile frameworks applied in practice: Scrum, Kanban and SAFe</span></li>
+          <li class="stat"><i class="university icon" aria-hidden="true"></i><span class="stat-num">2</span><span class="stat-label">regulated sectors: UK financial services and NHS public services</span></li>
         </ul>
       </div>
     </section>
@@ -67,10 +68,10 @@ module.exports = {
       <div class="container">
         <h2 id="proof-title">Results I've delivered</h2>
         <ul class="proof-grid">
-          <li class="card proof-card"><span class="proof-num">90%</span><p>adoption within 8 weeks of go-live for a national service used by hundreds of thousands of citizens daily.</p></li>
-          <li class="card proof-card"><span class="proof-num">12</span><p>major releases on schedule over 18 months across two concurrent product teams and an external supplier.</p></li>
-          <li class="card proof-card"><span class="proof-num" aria-hidden="true">75% &rarr; 95%</span><p>Sprint goal achievement from 75% to 95%, with lead time cut by 30%, after taking three teams to agile in two months.</p></li>
-          <li class="card proof-card"><span class="proof-num">30%</span><p>lower infrastructure costs and zero critical incidents on a major UK bank's move from on-premises Hadoop to Google Cloud.</p></li>
+          <li class="card proof-card"><span class="sui-badge"><i class="users icon" aria-hidden="true"></i></span><span class="proof-num">90%</span><p>adoption within 8 weeks of go-live for a national service used by hundreds of thousands of citizens daily.</p><div class="ui tiny progress" aria-hidden="true"><div class="bar w-90"></div></div><p class="bar-caption" aria-hidden="true">90% adopted</p></li>
+          <li class="card proof-card"><span class="sui-badge"><i class="rocket icon" aria-hidden="true"></i></span><span class="proof-num">12</span><p>major releases on schedule over 18 months across two concurrent product teams and an external supplier.</p></li>
+          <li class="card proof-card"><span class="sui-badge"><i class="bullseye icon" aria-hidden="true"></i></span><span class="proof-num" aria-hidden="true">75% &rarr; 95%</span><p>Sprint goal achievement from 75% to 95%, with lead time cut by 30%, after taking three teams to agile in two months.</p><div class="before-after" aria-hidden="true"><span>Before</span><div class="ui tiny progress is-before"><div class="bar w-75"></div></div><span>75%</span><span>After</span><div class="ui tiny progress"><div class="bar w-95"></div></div><span>95%</span></div></li>
+          <li class="card proof-card"><span class="sui-badge"><i class="cloud icon" aria-hidden="true"></i></span><span class="proof-num">30%</span><p>lower infrastructure costs and zero critical incidents on a major UK bank's move from on-premises Hadoop to Google Cloud.</p><div class="before-after" aria-hidden="true"><span>Before</span><div class="ui tiny progress is-before"><div class="bar w-100"></div></div><span>100%</span><span>After</span><div class="ui tiny progress"><div class="bar w-70"></div></div><span>70%</span></div></li>
         </ul>
       </div>
     </section>

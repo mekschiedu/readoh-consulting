@@ -124,7 +124,9 @@ function layout(page, body) {
   <link rel="preload" href="/assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/js/theme.js"></script>
-  <link rel="stylesheet" href="/assets/css/site.css">${jsonld}${analytics}
+  <link rel="stylesheet" href="/assets/css/site.css">${page.semantic ? `
+  <link rel="stylesheet" href="/assets/vendor/semantic-ui/semantic-graphics.min.css">
+  <link rel="stylesheet" href="/assets/css/semantic-theme.css">` : ''}${jsonld}${analytics}
   <script src="/assets/js/site.js" defer></script>${scripts}
 </head>
 <body class="${page.bottomBar ? 'has-bottom-bar' : 'no-bottom-bar'}">

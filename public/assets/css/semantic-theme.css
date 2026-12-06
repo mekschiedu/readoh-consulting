@@ -1,0 +1,25 @@
+/* Semantic UI graphics (icons and progress bars) in the Readoh Consulting colours, for both themes.
+   Semantic UI's own colours are for light pages, so these rules map them onto the site's tokens. */
+i.icon { color: var(--green-text); }
+.stat > i.icon { display: block; width: auto; height: auto; margin: 0 0 4px; font-size: 1.5rem; line-height: 1; text-align: left; }
+
+/* An icon in a soft green tile, as on the service cards */
+.sui-badge {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px;
+  border-radius: 12px; background: var(--green-12); color: var(--green-text);
+}
+.sui-badge > i.icon { margin: 0; height: auto; width: auto; font-size: 1.25rem; line-height: 1; }
+
+/* Progress bars: the green bar on a track in the border colour. Widths come from classes (no inline styles). */
+.ui.progress { margin: 16px 0 0; background: var(--border); border-radius: 999px; box-shadow: none; }
+.ui.tiny.progress .bar { height: 8px; }
+.ui.progress .bar { min-width: 0; background: var(--green); border-radius: 999px; }
+.ui.progress.is-before .bar { background: var(--slate-light); opacity: 0.55; }
+/* Semantic UI sets .ui.progress .bar { width: 0 }, so these need the same weight plus a class. */
+.ui.progress .bar.w-70 { width: 70%; } .ui.progress .bar.w-75 { width: 75%; } .ui.progress .bar.w-90 { width: 90%; }
+.ui.progress .bar.w-95 { width: 95%; } .ui.progress .bar.w-100 { width: 100%; }
+.bar-caption { margin: 6px 0 0; font-size: 0.8125rem; color: var(--slate-light); }
+
+/* Before and after: two labelled bars */
+.before-after { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 12px; margin-top: 16px; font-size: 0.8125rem; color: var(--slate-light); }
+.before-after .ui.progress { margin: 0; }

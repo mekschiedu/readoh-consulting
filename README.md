@@ -12,6 +12,10 @@ python tools/build-images.py   # header icon and 1200x630 share image, from bran
 
 No dependencies: Node 20+ only.
 
+Graphics: Semantic UI 2.5.0 (MIT), self-hosted in `public/assets/vendor/semantic-ui/`. Only its icon, progress, statistic
+and label styles are included, and only Home and How I work load them (`semantic: true` in the page file).
+`public/assets/css/semantic-theme.css` colours them to the Readoh palette in light and dark.
+
 **Live preview:** https://mekschiedu.github.io/readoh-consulting/ is published by
 `.github/workflows/pages.yml` on every push to `main`. GitHub Pages has no server, so in the preview the booking
 calendar uses the standard availability rules in the browser, and the booking and contact forms validate but
