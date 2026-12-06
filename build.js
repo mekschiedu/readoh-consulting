@@ -14,6 +14,17 @@ const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
 const STATIC = process.env.STATIC_PREVIEW === '1';
 const withBase = html => BASE ? html.replace(/(href|src)="\/(?!\/)/g, `$1="${BASE}/`) : html;
 
+// Stylesheets and scripts get ?v=<content hash>, so a browser always fetches a changed file instead of an old copy.
+const crypto = require('crypto');
+const assetVersion = rel => {
+  try { return crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'public', rel))).digest('hex').slice(0, 10); }
+  catch (e) { return null; }
+};
+const withVersions = html => html.replace(/(href|src)="(\/assets\/(?:css|js)\/[^"?]+)"/g, (m, attr, rel) => {
+  const v = assetVersion(rel);
+  return v ? `${attr}="${rel}?v=${v}"` : m;
+});
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- Helpers shared by every page ----------
@@ -220,7 +231,7 @@ const pagesDir = path.join(ROOT, 'src', 'pages');
 const pages = fs.readdirSync(pagesDir).filter(f => f.endsWith('.js')).map(f => require(path.join(pagesDir, f)));
 const sitemap = [];
 for (const page of pages) {
-  const html = withBase(layout(page, page.body(c)));
+  const html = withBase(withVersions(layout(page, page.body(c))));
   const file = outFile(page.path);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
