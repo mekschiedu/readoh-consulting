@@ -8,6 +8,28 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // ---------- Theme: dark by default, light if the visitor chooses it (remembered in this browser) ----------
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function showTheme() {
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    var label = light ? 'Switch to dark theme' : 'Switch to light theme';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.setAttribute('aria-label', label);
+      b.setAttribute('title', label);
+    });
+    if (themeMeta) themeMeta.setAttribute('content', light ? '#f8fafc' : '#0f172a');
+  }
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var light = document.documentElement.getAttribute('data-theme') !== 'light';
+      if (light) document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.removeAttribute('data-theme');
+      try { if (light) localStorage.setItem('readoh:theme', 'light'); else localStorage.removeItem('readoh:theme'); } catch (e) { /* storage blocked: lasts until the page closes */ }
+      showTheme();
+    });
+  });
+  showTheme();
+
   // Footer year.
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

@@ -23,7 +23,7 @@ module.exports = {
           <p class="availability">${c.ir35Badge()}<span>${c.availableFrom()}</span><span>Day rate on request</span></p>
         </div>
         <div class="hero-media">
-          ${headshot(c, 460)}
+          ${c.config.headshot ? headshot(c, 460) : heroMotif()}
         </div>
       </div>
     </section>
@@ -101,3 +101,11 @@ function headshot(c, size) {
   return `<div class="headshot headshot-placeholder" role="img" aria-label="Ben Chiedu (headshot to be supplied)">${c.icon('user')}<span>[Headshot: to be supplied]</span></div>`;
 }
 module.exports.headshot = headshot;
+
+// Until the headshot is supplied, the hero shows the large R-arrow motif instead (spec 6.1 allows either).
+function heroMotif() {
+  return `<div class="hero-motif" aria-hidden="true">
+            <span class="motif-square"></span>
+            <img src="/assets/img/readoh-icon-512.png" alt="" width="240" height="240" fetchpriority="high">
+          </div>`;
+}
