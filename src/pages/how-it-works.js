@@ -1,13 +1,19 @@
 // How it works: the four-step approach, then the booking step (Section 9).
+// Each step's "Data and metrics" line and the data section below were added at Ben's request (not in spec v1.0).
+// They use only facts from the spec and CV: Ben to review the wording before launch.
 const STEPS = [
   ['01', 'Understand', 'Priorities, constraints, users and the current delivery picture.',
-    "I start by listening: to sponsors, teams, suppliers and users. I look at the plan, the backlog, the RAID log and the data so I know what's really happening before I change anything."],
+    "I start by listening: to sponsors, teams, suppliers and users. I look at the plan, the backlog, the RAID log and the data so I know what's really happening before I change anything.",
+    'I set a baseline (lead time, sprint goal achievement, release frequency and open risks) and agree with sponsors what good looks like.'],
   ['02', 'Plan', 'A realistic, forecastable plan with risks and dependencies visible.',
-    'I build the plan with the team, grounded in evidence, known dependencies and real capacity, so senior stakeholders can make decisions on scope, time and resourcing early.'],
+    'I build the plan with the team, grounded in evidence, known dependencies and real capacity, so senior stakeholders can make decisions on scope, time and resourcing early.',
+    "Forecasts come from the team's real capacity and recent throughput. I agree a short set of measures with you, and how often you'll see them."],
   ['03', 'Deliver', 'Steady cadence, clear reporting and early escalation.',
-    'I run a predictable rhythm of planning, review and reporting. If something is going off track, you hear it from me first, with options.'],
+    'I run a predictable rhythm of planning, review and reporting. If something is going off track, you hear it from me first, with options.',
+    'A Plan-Do-Check-Act cadence with flow and predictability dashboards, so senior stakeholders see risks and decisions early. I use AI to speed up reporting, always with human review.'],
   ['04', 'Embed', 'Leave practices, metrics and capability with your team.',
-    'I coach as I go, so the ways of working, dashboards and habits stay when my engagement ends.'],
+    'I coach as I go, so the ways of working, dashboards and habits stay when my engagement ends.',
+    'I compare the results with the baseline, then hand over the dashboards and the habit of using them.'],
 ];
 
 module.exports = {
@@ -29,13 +35,36 @@ module.exports = {
       <div class="container">
         <h2 id="steps-title" class="visually-hidden">The four steps</h2>
         <ol class="steps">
-          ${STEPS.map(([n, t, line, detail]) => `<li class="step">
+          ${STEPS.map(([n, t, line, detail, data]) => `<li class="step">
             <span class="step-num">${n}</span>
             <h3>${t}</h3>
             <p class="step-line">${line}</p>
             <p class="step-detail">${detail}</p>
+            <p class="step-data"><strong>${c.icon('bar-chart')}Data and metrics:</strong> ${data}</p>
           </li>`).join('\n          ')}
         </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="data-title">
+      <div class="container">
+        <p class="eyebrow">Data, reporting and metrics</p>
+        <h2 id="data-title">Evidence runs through every step</h2>
+        <p class="lead section-lead">My background in data and process analysis is why I lean on evidence: honest forecasts, visible risks and metrics that teams can act on.</p>
+        <ul class="data-grid">
+          <li class="card"><span class="service-icon">${c.icon('gauge')}</span><h3>Measures that matter</h3><p>A short set of flow and predictability measures, such as lead time, sprint goal achievement and release frequency, rather than counts of activity.</p></li>
+          <li class="card"><span class="service-icon">${c.icon('shield-check')}</span><h3>Reporting people can trust</h3><p>Clear standards and reliable data, so the people funding delivery can trust what they're told and decide early.</p></li>
+          <li class="card"><span class="service-icon">${c.icon('refresh-cw')}</span><h3>Automated where it helps</h3><p>Automated planning and AI-assisted reporting, always with human review, so time goes on decisions rather than compiling updates.</p></li>
+        </ul>
+        <div class="card data-results">
+          <h3>What the numbers looked like</h3>
+          <p class="muted">Taking three product teams at a large UK bank to agile delivery in two months:</p>
+          <ul class="stats">
+            <li class="stat"><span class="stat-num">75% &rarr; 95%</span><span class="stat-label">sprint goal achievement</span></li>
+            <li class="stat"><span class="stat-num">30%</span><span class="stat-label">shorter lead time</span></li>
+            <li class="stat"><span class="stat-num">25%</span><span class="stat-label">better multi-squad delivery timelines</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
