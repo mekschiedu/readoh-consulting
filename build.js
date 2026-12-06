@@ -35,7 +35,7 @@ const c = {
     : `${label} ${ph('LinkedIn URL')}`,
   availableFrom: () => config.availableFrom ? `Available from ${esc(config.availableFrom)}` : ph('Available from: date'),
   academyLink: (label = 'Readoh Academy') =>
-    `<a href="${academyHref}" target="_blank" rel="noopener" data-event="career_academy_click">${label}${icon('external-link', 'icon icon-ext')}<span class="visually-hidden"> (opens in new tab)</span></a>`,
+    `<a href="${academyHref}" target="_blank" rel="noopener" data-event="career_academy_click" data-sister-site>${label}${icon('external-link', 'icon icon-ext')}<span class="visually-hidden"> (opens in new tab)</span></a>`,
   bookButton: (label = 'Book a 30-minute intro call', where = 'page', cls = 'btn btn-primary') =>
     `<a class="${cls}" href="/book" data-event="book_call_click" data-location="${where}">${label}</a>`,
   ir35Badge: () => `<span class="badge-ir35">${icon('check-circle')}Available for contracts inside or outside IR35</span>`,
@@ -69,7 +69,7 @@ function navItems(current, inDrawer) {
               <span class="career-visit">Visit Readoh Academy ${icon('external-link', 'icon icon-ext')}</span>
             </div>`;
       return `<li class="nav-career">
-            <a href="${academyHref}" target="_blank" rel="noopener" data-event="career_academy_click" aria-label="Career: Readoh Academy, a Readoh sister brand (opens in new tab)"${inDrawer ? '' : ' aria-describedby="career-tip"'}>Career${icon('external-link', 'icon icon-ext')}</a>${card}
+            <a href="${academyHref}" target="_blank" rel="noopener" data-event="career_academy_click" data-sister-site aria-label="Career: Readoh Academy, a Readoh sister brand (opens in new tab)"${inDrawer ? '' : ' aria-describedby="career-tip"'}>Career${icon('external-link', 'icon icon-ext')}</a>${card}
           </li>`;
     }
     const cur = key === current ? ' aria-current="page"' : '';
@@ -84,7 +84,7 @@ function layout(page, body) {
     ? `\n  <script defer data-domain="${config.plausibleDomain}" src="https://plausible.io/js/script.js"></script>` : '';
   const scripts = (page.scripts || []).map(s => `\n  <script src="${s}" defer></script>`).join('');
   return `<!DOCTYPE html>
-<html lang="en-GB"${STATIC ? ` data-static-preview data-base="${BASE}"` : ''}>
+<html lang="en-GB" class="dark"${STATIC ? ` data-static-preview data-base="${BASE}"` : ''}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

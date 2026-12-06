@@ -51,7 +51,7 @@
   --radius-card: 16px;
 }
 /* Light theme: the visitor's choice from the header toggle, stored in this browser */
-:root[data-theme="light"] {
+html:not(.dark) {
   /* The Readoh Academy light palette */
   --navy: #f8fafc;                /* page background */
   --card: #ffffff;
@@ -74,8 +74,8 @@
   --outline-soft: rgba(15, 23, 42, 0.25);
   color-scheme: light;
 }
-:root[data-theme="light"] .ph { background: rgba(251, 191, 36, 0.22); }
-:root[data-theme="light"] .career-card, :root[data-theme="light"] .hero-motif img { box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12); }
+html:not(.dark) .ph { background: rgba(251, 191, 36, 0.22); }
+html:not(.dark) .career-card, html:not(.dark) .hero-motif img { box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12); }
 
 @media (min-width: 768px) { :root { --header-h: 64px; --margin: 32px; --gutter: 24px; --fs-eyebrow: 0.8125rem; } }
 @media (min-width: 1200px) { :root { --header-h: 72px; --margin: 24px; --section: 96px; } }
@@ -648,11 +648,11 @@ input[type="radio"], input[type="checkbox"] { width: 22px; height: 22px; margin:
   color: #94a3b8; cursor: pointer; line-height: 0; transition: color 0.15s ease, background-color 0.15s ease;
 }
 .theme-toggle:hover { color: #e2e8f0; background: #1e293b; }
-:root[data-theme="light"] .theme-toggle { color: #64748b; }
-:root[data-theme="light"] .theme-toggle:hover { color: #334155; background: #f1f5f9; }
+html:not(.dark) .theme-toggle { color: #64748b; }
+html:not(.dark) .theme-toggle:hover { color: #334155; background: #f1f5f9; }
 .theme-toggle svg { width: 1.125rem; height: 1.125rem; }
-.theme-toggle .icon-sun, :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
-:root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+.theme-toggle .icon-sun, html:not(.dark) .theme-toggle .icon-moon { display: none; }
+html:not(.dark) .theme-toggle .icon-sun { display: block; }
 /* Narrow phones on pages with "Book a call" in the header: a tighter button leaves room for the toggle. */
 @media (max-width: 399px) {
   .header-inner { gap: 8px; }

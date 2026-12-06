@@ -8,27 +8,44 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // ---------- Theme: dark by default, light if the visitor chooses it (remembered in this browser) ----------
+  /* ---------- Theme: the same light/dark switch as Readoh Academy ----------
+     Dark is the default (the dark class is in each page's HTML). theme.js applies a saved "light" choice before
+     the page is drawn; these buttons switch it and remember it. */
+  var THEME_KEY = 'readoh:theme';
+  var themeButtons = document.querySelectorAll('[data-theme-toggle]');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
+
   function showTheme() {
-    var light = document.documentElement.getAttribute('data-theme') === 'light';
-    var label = light ? 'Switch to dark theme' : 'Switch to light theme';
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    var dark = document.documentElement.classList.contains('dark');
+    var label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    themeButtons.forEach(function (b) {
       b.setAttribute('aria-label', label);
       b.setAttribute('title', label);
     });
-    if (themeMeta) themeMeta.setAttribute('content', light ? '#f8fafc' : '#0f172a');
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#0f172a' : '#f8fafc');
+    // Links to the sister site (Readoh Academy) carry the choice, so both sites match.
+    document.querySelectorAll('a[data-sister-site]').forEach(function (a) {
+      try { var u = new URL(a.href); u.searchParams.set('theme', dark ? 'dark' : 'light'); a.href = u.toString(); } catch (e) {}
+    });
   }
-  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+
+  themeButtons.forEach(function (b) {
     b.addEventListener('click', function () {
-      var light = document.documentElement.getAttribute('data-theme') !== 'light';
-      if (light) document.documentElement.setAttribute('data-theme', 'light');
-      else document.documentElement.removeAttribute('data-theme');
-      try { if (light) localStorage.setItem('readoh:theme', 'light'); else localStorage.removeItem('readoh:theme'); } catch (e) { /* storage blocked: lasts until the page closes */ }
+      var dark = document.documentElement.classList.toggle('dark');
+      try {
+        if (dark) localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, 'light');
+      } catch (e) { /* storage blocked: the choice lasts until the page closes */ }
       showTheme();
+      document.dispatchEvent(new CustomEvent('readoh:theme'));
     });
   });
   showTheme();
+
+  // A choice handed over from the sister site arrives as ?theme= and is applied in the page head; tidy the address.
+  try {
+    var here = new URL(location.href);
+    if (here.searchParams.has('theme')) { here.searchParams.delete('theme'); history.replaceState(history.state, '', here.pathname + here.search + here.hash); }
+  } catch (e) {}
 
   // Footer year.
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
