@@ -1,4 +1,4 @@
-// Who I help and how they feel afterwards: the "Clients often come to me when..." list (Home), testimonials
+// Who I help and what changes: the "Signs it may be time to bring me in" list (Home), testimonials
 // (Home and About), and values with outcomes (About).
 // Added at Ben's request to make the site easier to scan (not in spec v1.0). The wording uses only facts from the
 // spec and CV: Ben to review before launch. Testimonials stay as placeholders until Ben supplies real quotes.

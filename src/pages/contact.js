@@ -13,7 +13,7 @@ module.exports = {
         <p class="eyebrow">Contact</p>
         <h1 id="page-title">Let's talk about your delivery</h1>
         <p class="lead">Whether you need interim cover, an independent view of delivery health or support for your teams, I'd be glad to discuss what would help.</p>
-        <p class="key-point">You don't need a brief or a plan before we talk. Bring the problem as it stands and we'll work out together what would help.</p>
+        <p class="key-point">Not sure yet exactly what help you need? That's fine. Most first calls start with a rough picture, and we decide the next step together.</p>
       </div>
     </section>
 

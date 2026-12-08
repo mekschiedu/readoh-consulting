@@ -53,11 +53,11 @@ module.exports = {
 
     <section class="section" aria-labelledby="when-title">
       <div class="container narrow">
-        <h2 id="when-title">Clients often come to me when they are…</h2>
+        <h2 id="when-title">Signs it may be time to bring me in</h2>
         <ul class="pain-list">
           ${painPoints.map(p => `<li>${c.icon('arrow-right')}<span>${p}</span></li>`).join('\n          ')}
         </ul>
-        <p class="more-link"><a href="/book" data-event="book_call_click" data-location="home-when">Sound familiar? Let's talk${c.icon('arrow-right')}</a></p>
+        <p class="more-link"><a href="/book" data-event="book_call_click" data-location="home-when">Recognise one of these? Book an intro call${c.icon('arrow-right')}</a></p>
       </div>
     </section>
 
@@ -91,7 +91,7 @@ module.exports = {
 
     <section class="section" aria-labelledby="say-title">
       <div class="container">
-        <p class="eyebrow">What people say</p>
+        <p class="eyebrow">Feedback</p>
         <h2 id="say-title">In the words of the people I've worked with</h2>
         ${testimonialGrid(c)}
       </div>

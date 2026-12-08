@@ -128,16 +128,16 @@ module.exports = {
           ${values.map(([n, t, d]) => `<li class="card value-card"><span class="step-num">${n}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n          ')}
         </ol>
         <div class="card outcomes">
-          <h3>After working with me</h3>
+          <h3>What changes when I'm involved</h3>
           <div class="outcome-cols">
             <div>
-              <h4>Leaders</h4>
+              <h4>For sponsors and senior leaders</h4>
               <ul class="tick-list">
                 ${outcomes.leaders.map(o => `<li>${c.icon('check')}<span>${o}</span></li>`).join('\n                ')}
               </ul>
             </div>
             <div>
-              <h4>Organisations</h4>
+              <h4>For your teams and services</h4>
               <ul class="tick-list">
                 ${outcomes.organisations.map(o => `<li>${c.icon('check')}<span>${o}</span></li>`).join('\n                ')}
               </ul>
