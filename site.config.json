@@ -5,7 +5,7 @@
   "phone": null,
   "linkedinUrl": null,
   "academyUrl": null,
-  "academyUrlForStaging": "http://localhost:8000/",
+  "academyUrlForStaging": "http://localhost:3000/",
   "availableFrom": null,
   "travel": null,
   "brochureUrl": null,

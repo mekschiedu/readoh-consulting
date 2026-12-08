@@ -9,7 +9,7 @@
   onScroll();
 
   /* ---------- Theme: the same light/dark switch as Readoh Academy ----------
-     Dark is the default (the dark class is in each page's HTML). theme.js applies a saved "light" choice before
+     Light is the default. theme.js removes the dark class from the HTML unless a "dark" choice is saved, before
      the page is drawn; these buttons switch it and remember it. */
   var THEME_KEY = 'readoh:theme';
   var themeButtons = document.querySelectorAll('[data-theme-toggle]');
@@ -33,7 +33,7 @@
     b.addEventListener('click', function () {
       var dark = document.documentElement.classList.toggle('dark');
       try {
-        if (dark) localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, 'light');
+        if (dark) localStorage.setItem(THEME_KEY, 'dark'); else localStorage.removeItem(THEME_KEY);
       } catch (e) { /* storage blocked: the choice lasts until the page closes */ }
       showTheme();
       document.dispatchEvent(new CustomEvent('readoh:theme'));
@@ -102,13 +102,6 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
-
-  // ---------- About: "Key work" accordions are open on tablet and laptop, closed on phones ----------
-  var wide = window.matchMedia('(min-width: 768px)');
-  function setAccordions() {
-    document.querySelectorAll('details[data-mobile-closed]').forEach(function (d) { d.open = wide.matches; });
-  }
-  setAccordions();
 
   // ---------- Analytics: cookie-free events, only if Plausible is loaded ----------
   window.readohTrack = function (name, props) {

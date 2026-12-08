@@ -1,6 +1,7 @@
 // About Ben: story, availability, experience timeline, education, certifications, skills, brochure (Section 11).
 // "Key work" entries under each role are the full experience entries from Section 8.
-const { headshot } = require('./home');
+const { headshot, testimonial } = require('./home');
+const { values, outcomes, testimonials } = require('../content/clients');
 const { personLd } = require('../content/structured-data');
 
 const KEY_WORK = {
@@ -112,10 +113,38 @@ module.exports = {
         <div class="about-story">
           <p class="eyebrow">About Ben</p>
           <h1 id="page-title">I'm Ben Chiedu. I help organisations deliver change predictably.</h1>
-          <p class="lead">I'm a Senior Delivery Manager based in Salford, where I've lived and worked for the past seven years. I've spent 12+ years in product, project and agile delivery across technology, the public sector and financial services, and today I'm Senior Delivery Manager at NHS Business Services Authority (NHSBSA), leading delivery of modernisation work.</p>
-          <p>My background in data and process analysis is why I lean on evidence: honest forecasts, visible risks and metrics that teams can act on. Along the way I studied full time for a Global MBA in IT Management at SP Jain School of Global Management and an MSc in Cyber Security at Robert Gordon University, Aberdeen.</p>
-          <p>I set up Readoh Consulting Services so organisations can bring me in directly, as an interim delivery lead, for a fixed-scope health check or as an ongoing coach. I work on my own, so you always deal with me.</p>
+          <p class="lead">${c.hl("I'm a Senior Delivery Manager based in Salford, where I've lived and worked for the past seven years. I've spent 12+ years in product, project and agile delivery across technology, the public sector and financial services, and today I'm Senior Delivery Manager at NHS Business Services Authority (NHSBSA), leading delivery of modernisation work.")}</p>
+          <p class="key-point">I set up Readoh Consulting Services so organisations can bring me in directly, as an interim delivery lead, for a fixed-scope health check or as an ongoing coach. I work on my own, so you always deal with me.</p>
+          ${c.expander('My background and education', '<p>My background in data and process analysis is why I lean on evidence: honest forecasts, visible risks and metrics that teams can act on. Along the way I studied full time for a Global MBA in IT Management at SP Jain School of Global Management and an MSc in Cyber Security at Robert Gordon University, Aberdeen.</p>')}
         </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="values-title">
+      <div class="container">
+        <p class="eyebrow">How I work with clients</p>
+        <h2 id="values-title">What you can expect from me</h2>
+        <ol class="values-grid">
+          ${values.map(([n, t, d]) => `<li class="card value-card"><span class="step-num">${n}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n          ')}
+        </ol>
+        <div class="card outcomes">
+          <h3>After working with me</h3>
+          <div class="outcome-cols">
+            <div>
+              <h4>Leaders</h4>
+              <ul class="tick-list">
+                ${outcomes.leaders.map(o => `<li>${c.icon('check')}<span>${o}</span></li>`).join('\n                ')}
+              </ul>
+            </div>
+            <div>
+              <h4>Organisations</h4>
+              <ul class="tick-list">
+                ${outcomes.organisations.map(o => `<li>${c.icon('check')}<span>${o}</span></li>`).join('\n                ')}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="pull-quote">${testimonial(c, testimonials[0])}</div>
       </div>
     </section>
 
@@ -144,15 +173,13 @@ module.exports = {
               <h3>${t.role}</h3>
               <p class="timeline-org">${t.org}</p>
               <ul>
-                ${t.bullets.map(b => `<li>${b}</li>`).join('\n                ')}
+                ${t.bullets.map(b => `<li>${c.hl(b)}</li>`).join('\n                ')}
               </ul>
               ${t.note ? `<p>${c.ph(t.note)}</p>` : ''}
               ${t.keyWork.length ? `<div class="key-work">
                 <p class="key-work-label">Key work: ${t.keyWorkNote || t.keyWork.map(k => KEY_WORK[k][0].toLowerCase()).join(' &middot; ')}</p>
-                ${t.keyWork.map(k => `<details class="accordion" data-mobile-closed>
-                  <summary>${KEY_WORK[k][0]}${c.icon('chevron-down')}</summary>
-                  <p>${KEY_WORK[k][1]}${KEY_WORK[k][2] ? ' ' + c.ph(KEY_WORK[k][2]) : ''}</p>
-                </details>`).join('\n                ')}
+                ${t.keyWork.map(k => c.expander(KEY_WORK[k][0],
+                  `<p>${c.hl(KEY_WORK[k][1])}${KEY_WORK[k][2] ? ' ' + c.ph(KEY_WORK[k][2]) : ''}</p>`)).join('\n                ')}
               </div>` : ''}
             </div>
           </li>`).join('\n          ')}

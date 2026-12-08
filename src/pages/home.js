@@ -1,5 +1,6 @@
 // Home: the positioning page. Section order is fixed by the spec (Section 6).
 const { areas, models } = require('../content/services');
+const { painPoints, testimonials } = require('../content/clients');
 const { personLd, orgLd, servicesLd } = require('../content/structured-data');
 
 module.exports = {
@@ -43,8 +44,20 @@ module.exports = {
     <section class="section" aria-labelledby="intro-title">
       <div class="container narrow">
         <h2 id="intro-title">Practical, data-informed delivery</h2>
-        <p class="lead">I'm Ben Chiedu, a Senior Delivery Manager based in Salford. For more than 12 years I've led product, project and agile delivery across technology, the public sector and financial services, from NHS digital services used by hundreds of thousands of people every day to a major UK bank's data platform. I focus on predictability and the value delivered rather than on activity: clear plans, honest forecasts, early escalation and teams that keep improving after I leave.</p>
+        <p class="lead">I'm Ben Chiedu, a Senior Delivery Manager based in Salford.</p>
+        <p class="key-point">I focus on predictability and the value delivered rather than on activity: clear plans, honest forecasts, early escalation and teams that keep improving after I leave.</p>
         <p>I work as a sole contractor, so the person you speak to is the person who does the work.</p>
+        ${c.expander('My background', `<p>For <strong class="hl">more than 12 years</strong> I've led product, project and agile delivery across technology, the public sector and financial services, from NHS digital services used by hundreds of thousands of people every day to a major UK bank's data platform.</p>`)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="when-title">
+      <div class="container narrow">
+        <h2 id="when-title">Clients often come to me when they are…</h2>
+        <ul class="pain-list">
+          ${painPoints.map(p => `<li>${c.icon('arrow-right')}<span>${p}</span></li>`).join('\n          ')}
+        </ul>
+        <p class="more-link"><a href="/book" data-event="book_call_click" data-location="home-when">Sound familiar? Let's talk${c.icon('arrow-right')}</a></p>
       </div>
     </section>
 
@@ -76,6 +89,14 @@ module.exports = {
       </div>
     </section>
 
+    <section class="section" aria-labelledby="say-title">
+      <div class="container">
+        <p class="eyebrow">What people say</p>
+        <h2 id="say-title">In the words of the people I've worked with</h2>
+        ${testimonialGrid(c)}
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="ways-title">
       <div class="container">
         <h2 id="ways-title">How I can work with you</h2>
@@ -102,6 +123,21 @@ function headshot(c, size) {
   return `<div class="headshot headshot-placeholder" role="img" aria-label="Ben Chiedu (headshot to be supplied)">${c.icon('user')}<span>[Headshot: to be supplied]</span></div>`;
 }
 module.exports.headshot = headshot;
+
+// A quote with its attribution. Until Ben supplies a real quote, the card shows the placeholders instead.
+function testimonial(c, t) {
+  return `<figure class="card testimonial${t.quote ? '' : ' is-placeholder'}">
+            ${c.icon('message-circle')}
+            <blockquote><p>${t.quote ? c.esc(t.quote) : c.ph('Client quote to be supplied')}</p></blockquote>
+            <figcaption>${t.by ? c.esc(t.by) : c.ph('Name or role, organisation')}</figcaption>
+          </figure>`;
+}
+function testimonialGrid(c) {
+  return `<div class="testimonial-grid">
+          ${testimonials.map(t => testimonial(c, t)).join('\n          ')}
+        </div>`;
+}
+module.exports.testimonial = testimonial;
 
 // Until the headshot is supplied, the hero shows the large R-arrow motif instead (spec 6.1 allows either).
 function heroMotif() {

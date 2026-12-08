@@ -4,7 +4,7 @@ Ben Chiedu's solo delivery consulting site, built from the *Readoh Consulting Se
 v1.0* (6 December 2026) and the *Readoh Device Resolutions* standard. Readoh Consulting Services, a Readoh company.
 
 ```
-npm start      # builds the pages, then serves http://localhost:3000
+npm start      # builds the pages, then serves http://localhost:8000
 npm test       # booking rules and lifecycle tests
 npm run build  # rebuild public/ only
 python tools/build-images.py   # header icon and 1200x630 share image, from brand-source/
@@ -58,4 +58,4 @@ The spec recommends launching on Cal.com ("requires confirmation") for speed (op
 so the designed copy and approve-on-phone flow work as specified; the adapters above are where the real services
 plug in.
 
-Environment variables: `PORT` (3000), `BASE_URL` (used in SMS and email links), `BEN_SMS_TO`, `MEETING_URL`, `DATA_DIR`.
+Environment variables: `PORT` (8000), `BASE_URL` (used in SMS and email links), `BEN_SMS_TO`, `MEETING_URL`, `DATA_DIR`.

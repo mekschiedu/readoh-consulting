@@ -450,6 +450,23 @@ html { scroll-padding-top: calc(var(--header-h) + 64px); }
 .accordion summary .icon { width: 20px; height: 20px; transition: transform .15s; color: var(--green-text); }
 .accordion[open] summary .icon { transform: rotate(180deg); }
 .accordion p { padding: 0 16px 16px; margin: 0; }
+.accordion-body { padding: 0 16px 16px; }
+.accordion-body p { padding: 0; }
+.accordion-body p + p { margin-top: 12px; }
+.accordion-body .experience-list { margin-bottom: 0; }
+.accordion summary:hover { color: var(--green-text); }
+.accordion summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 12px; }
+
+/* Main points: highlighted figures, a key-point callout and the "What you get" box on service cards */
+.hl { color: var(--white); font-weight: 600; background: var(--green-12); border-radius: 3px; padding: 0 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.proof-strip .hl { background: none; padding: 0; color: var(--green-text); }
+.key-point {
+  margin: 16px 0; padding: 14px 18px; border-left: 4px solid var(--green); border-radius: 0 12px 12px 0;
+  background: var(--green-12); color: var(--white); font-weight: 500;
+}
+.key-points { margin: 4px 0 16px; padding: 16px 18px; border: 1px solid var(--green-40); border-radius: 12px; background: var(--green-12); }
+.key-points h4 { margin-top: 0; }
+.service-more { margin-bottom: 24px; }
 
 .two-col { display: grid; gap: 48px; }
 @media (min-width: 1200px) { .two-col { grid-template-columns: 1fr 1fr; } }
@@ -679,10 +696,41 @@ html:not(.dark) .theme-toggle .icon-moon { display: none; }
 @media (min-width: 768px) and (max-width: 1199px) { .data-grid { grid-template-columns: 1fr; } }
 .data-results .stats { margin-top: 16px; }
 .data-results .stat { background: var(--navy); }
-/* Line the parts of the step cards up across each row (title, summary, detail, "Data and metrics"), so the notes
+/* Line the parts of the step cards up across each row (title, summary, "What this involves"), so the expanders
    start at the same height. The cards share the row tracks of the steps grid. */
 @media (min-width: 768px) {
-  .step { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
-  .step .step-detail { margin-bottom: 0; }
-  .step-data { align-self: start; }
+  .step { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; align-content: start; }
+  .step .accordion { align-self: start; width: 100%; margin-bottom: 0; }
 }
+.step .accordion-body .step-data { margin-top: 12px; }
+
+/* ---------- Scannable sections: "Clients often come to me when...", testimonials, values and outcomes ---------- */
+.pain-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.pain-list li { display: flex; gap: 12px; align-items: flex-start; max-width: none; padding: 14px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--white); }
+.pain-list .icon { width: 20px; height: 20px; flex: none; margin-top: 3px; color: var(--green-text); }
+
+.testimonial-grid { display: grid; gap: 16px; }
+@media (min-width: 768px) { .testimonial-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.testimonial { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.testimonial > .icon { width: 28px; height: 28px; color: var(--green-text); }
+.testimonial blockquote { margin: 0; flex: 1; }
+.testimonial blockquote p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--white); }
+.testimonial figcaption { font-size: var(--fs-small); color: var(--slate-light); }
+.testimonial.is-placeholder { border-style: dashed; }
+.pull-quote { margin-top: 24px; }
+.pull-quote .testimonial { border-left: 4px solid var(--green); }
+.pull-quote .testimonial blockquote p { font-size: 1.25rem; }
+
+.values-grid { display: grid; gap: 16px; margin: 0 0 24px; padding: 0; list-style: none; }
+@media (min-width: 768px) { .values-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+@media (min-width: 1200px) { .values-grid { grid-template-columns: repeat(4, 1fr); } }
+.value-card { max-width: none; }
+.value-card h3 { margin-top: 0; }
+.value-card p { margin: 0; }
+.outcomes h3 { margin-top: 0; }
+.outcome-cols { display: grid; gap: 8px 32px; }
+@media (min-width: 768px) { .outcome-cols { grid-template-columns: 1fr 1fr; } }
+.outcome-cols h4 { margin: 0.5rem 0 0.75rem; color: var(--green-text); }
+
+.service-outcome { display: flex; gap: 10px; align-items: flex-start; color: var(--white); }
+.service-outcome .icon { width: 20px; height: 20px; flex: none; margin-top: 3px; color: var(--green-text); }

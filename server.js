@@ -8,7 +8,7 @@ const booking = require('./lib/booking');
 const { load, save } = require('./lib/store');
 const { sendEmail } = require('./lib/notify');
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 8000;
 const PUBLIC = path.join(__dirname, 'public');
 
 const TYPES = {

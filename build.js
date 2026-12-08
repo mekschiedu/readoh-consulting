@@ -30,11 +30,17 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // ---------- Helpers shared by every page ----------
 // A fact the spec leaves open shows as its [square-bracket placeholder] until site.config.json fills it in.
 const ph = text => `<span class="ph">[${text}]</span>`;
+// Main points: the figures in a line of copy (percentages, years, team sizes, time frames) stand out as highlights.
+const FIGURES = /(\d+% to \d+%|\d+%|\d+\+ (?:years|engineers)|around twenty people|zero critical incidents|within (?:two|8) (?:days|weeks|months))/g;
+const hl = text => String(text).replace(FIGURES, '<strong class="hl">$1</strong>');
+// Supporting detail sits in an expander, closed by default, so each section leads with its main point.
+const expander = (title, body, cls = '') =>
+  `<details class="accordion${cls ? ' ' + cls : ''}"><summary>${title}${icon('chevron-down')}</summary><div class="accordion-body">${body}</div></details>`;
 const academyHref = config.academyUrl || config.academyUrlForStaging || '#';
 const linkedinHref = config.linkedinUrl || '#';
 
 const c = {
-  config, esc, ph, icon,
+  config, esc, ph, icon, hl, expander,
   year: new Date().getFullYear(),
   emailLink: (label = config.email) => `<a href="mailto:${config.email}">${label}</a>`,
   phoneLink: () => config.phone
@@ -145,7 +151,7 @@ function layout(page, body) {
           <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none"/></svg>
         </button>
-        <a class="btn btn-primary btn-header" href="/book" data-event="book_call_click" data-location="header"${page.nav === 'book' ? ' aria-current="page"' : ''}>Book a call</a>
+        <a class="btn btn-primary btn-header" href="/book" data-event="book_call_click" data-location="header"${page.nav === 'book' ? ' aria-current="page"' : ''}>Let's talk</a>
         <button type="button" class="menu-button" aria-expanded="false" aria-controls="nav-drawer">${icon('menu')}<span class="visually-hidden">Menu</span></button>
       </div>
     </div>
@@ -162,7 +168,7 @@ function layout(page, body) {
           ${navItems(page.nav, true)}
       </ul>
     </nav>
-    <a class="btn btn-primary btn-block" href="/book" data-event="book_call_click" data-location="drawer">Book a call</a>
+    <a class="btn btn-primary btn-block" href="/book" data-event="book_call_click" data-location="drawer">Let's talk</a>
   </div>
 
   <main id="main" tabindex="-1">${STATIC && page.previewNote ? `

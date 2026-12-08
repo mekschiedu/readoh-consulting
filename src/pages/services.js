@@ -13,26 +13,23 @@ function serviceCard(c, s) {
               <h3 id="${s.id}-title">${s.title}</h3>
             </div>
             <p class="lead">${s.description}</p>
-            <p class="role-done"><strong>A role I've done:</strong> ${s.roleDone}</p>
-            <div class="service-cols">
-              <div>
-                <h4>What you get</h4>
-                <ul class="tick-list">
-                  ${s.deliverables.map(d => `<li>${c.icon('check')}<span>${d}</span></li>`).join('\n                  ')}
-                </ul>
-              </div>
-              <div>
-                <h4>How I can do it</h4>
-                <dl class="shapes">
-                  ${s.shapes.map((t, i) => `<div><dt><span class="pill">${SHAPES[i]}</span></dt><dd>${t}</dd></div>`).join('\n                  ')}
-                </dl>
-              </div>
+            <p class="service-outcome">${c.icon('arrow-right')}<span><strong>The result:</strong> ${s.outcome}</span></p>
+            <div class="key-points">
+              <h4>What you get</h4>
+              <ul class="tick-list">
+                ${s.deliverables.map(d => `<li>${c.icon('check')}<span>${d}</span></li>`).join('\n                ')}
+              </ul>
             </div>
-            <h4>Where I've done this</h4>
-            <ul class="experience-list">
-              ${s.experience.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('\n              ')}
-            </ul>
-            <p class="proof-strip"><span class="proof-label">CV proof</span> ${proof.join(' &middot; ')}</p>
+            <div class="service-more">
+              ${c.expander("A role I've done", `<p class="role-done">${c.hl(s.roleDone)}</p>`)}
+              ${c.expander('How I can do it', `<dl class="shapes">
+                  ${s.shapes.map((t, i) => `<div><dt><span class="pill">${SHAPES[i]}</span></dt><dd>${t}</dd></div>`).join('\n                  ')}
+                </dl>`)}
+              ${c.expander("Where I've done this", `<ul class="experience-list">
+                  ${s.experience.map(([k, v]) => `<li><strong>${k}:</strong> ${c.hl(v)}</li>`).join('\n                  ')}
+                </ul>`)}
+            </div>
+            <p class="proof-strip"><span class="proof-label">CV proof</span> ${proof.map(c.hl).join(' &middot; ')}</p>
           </article>`;
 }
 

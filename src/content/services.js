@@ -1,5 +1,6 @@
 // The eight services in four areas, word for word from the website specification, Section 7.
 // The order is fixed by the spec. Facts here come only from Ben's CV and the brochure.
+// Each service's one-line `outcome` was added at Ben's request (not in spec v1.0): Ben to review the wording.
 
 const SHAPES = ['Interim role', 'Fixed-scope engagement', 'Ongoing advisory'];
 const CV_LEAD = '12+ years across technology, the public sector and financial services';
@@ -17,6 +18,7 @@ module.exports = {
           icon: 'compass',
           title: 'Delivery Lead / Engagement Manager',
           description: 'End-to-end ownership of a delivery engagement, balancing outcomes, scope, budget and the client relationship.',
+          outcome: 'A programme that stays on course, with suppliers and senior stakeholders aligned.',
           roleDone: 'I do this today as Senior Delivery Manager at NHS Business Services Authority (NHSBSA), where I own delivery and the commercial lifecycle for modernisation work: authoring Statements of Work, engaging vendors on scope and capacity, managing supplier performance and reporting to senior stakeholders.',
           deliverables: [
             'Delivery plan and forecast tied to business priorities',
@@ -42,6 +44,7 @@ module.exports = {
           icon: 'clipboard-list',
           title: 'Agile Project Manager',
           description: 'Agile delivery within a governance framework: controlling time, cost and scope while keeping iterative ways of working.',
+          outcome: 'Iterative delivery that still meets your governance, budget and milestones.',
           roleDone: 'I ran this combination as contract Scrum Master at Cloudflex, taking a web application from requirements to release with structured project control across Analyse, Design, Build, Test and Release, and now at NHSBSA through a Plan-Do-Check-Act cadence that links agile ceremonies to governance reporting.',
           deliverables: [
             'Milestone plan, RAID log and budget tracking',
@@ -73,6 +76,7 @@ module.exports = {
           icon: 'users',
           title: 'Scrum Master',
           description: 'Facilitating Scrum so the team delivers a valuable, usable increment every sprint.',
+          outcome: 'A team that delivers a usable increment every sprint, at a sustainable pace.',
           roleDone: 'I worked as a contract Scrum Master at Cloudflex from 2019 to 2022, and as Scrum Master and Agile Team Coach in a SAFe Agile Release Train for a large UK bank, where I led sprint events, prioritised backlogs with Product Owners and agreed dependencies at PI Planning.',
           deliverables: [
             'Focused sprint events and backlog refinement',
@@ -95,6 +99,7 @@ module.exports = {
           icon: 'refresh-cw',
           title: 'Iteration Manager',
           description: "Running a team's cadence and flow, keeping work visible and the pace sustainable.",
+          outcome: 'Visible work, steadier flow and shorter lead times.',
           roleDone: 'I took three product teams at a large UK bank to agile delivery within two months, and at NHSBSA I run BAU support on Kanban so incidents affecting live public-facing services take priority over planned work.',
           deliverables: [
             'Iteration planning and capacity management',
@@ -123,6 +128,7 @@ module.exports = {
           icon: 'rocket',
           title: 'Release Manager',
           description: 'Planning and coordinating releases across live services so that change lands safely and on time.',
+          outcome: 'Change that lands safely and on time, without disrupting live services.',
           roleDone: 'As Senior Delivery Manager at NHSBSA I own release planning for live, public-facing digital services hosted on AWS, working with DevOps engineers on environments, CI/CD pipelines and releases, and coordinating security testing so go-live stays on track.',
           deliverables: [
             'Release calendar and readiness criteria',
@@ -147,6 +153,7 @@ module.exports = {
           icon: 'shield-check',
           title: 'PMO / Delivery Assurance Lead',
           description: 'Making delivery visible and trustworthy through clear standards, reliable data and proportionate assurance.',
+          outcome: 'Reporting the people funding delivery can trust, and services ready for assessment.',
           roleDone: 'I designed and embedded a Plan-Do-Check-Act delivery cadence across multiple teams and suppliers at NHSBSA, and lead services through accessibility (WCAG 2.2) and security assurance. My background as a Data and Process Analyst in the insurance sector shapes how I build reporting people can trust.',
           deliverables: [
             'Reporting framework and delivery dashboards',
@@ -177,6 +184,7 @@ module.exports = {
           icon: 'message-circle',
           title: 'Delivery Coach',
           description: 'Coaching teams and delivery managers to strengthen their own practice while delivery continues.',
+          outcome: 'Delivery managers and teams who forecast and report with confidence.',
           roleDone: 'As Agile Team Coach at a large UK bank I coached three distributed feature teams (18+ engineers) on Scrum, Kanban, estimation and Definitions of Ready and Done while they kept delivering, and I hold ICAgile ICP-ACC (Agile Coaching) and ICP-ATF (Agile Team Facilitation).',
           deliverables: [
             'Practice health check and improvement backlog',
@@ -198,6 +206,7 @@ module.exports = {
           icon: 'sprout',
           title: 'Agile Coach',
           description: 'Helping teams and leaders adopt agile ways of working that suit the organisation and its constraints.',
+          outcome: 'Ways of working that suit your organisation, adopted by teams and leaders alike.',
           roleDone: 'I have applied Scrum, Kanban and SAFe in practice across banking, public sector and product companies, ran agile training for new and existing teams, facilitated team charters and embedded Test-Driven and Behaviour-Driven Development across distributed teams.',
           deliverables: [
             'Ways-of-working assessment and roadmap',

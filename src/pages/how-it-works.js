@@ -40,8 +40,8 @@ module.exports = {
             <span class="step-num">${n}</span>
             <h3>${t}</h3>
             <p class="step-line">${line}</p>
-            <p class="step-detail">${detail}</p>
-            <p class="step-data"><strong>${c.icon('bar-chart')}Data and metrics:</strong> ${data}</p>
+            ${c.expander('What this involves', `<p class="step-detail">${detail}</p>
+            <p class="step-data"><strong>${c.icon('bar-chart')}Data and metrics:</strong> ${data}</p>`)}
           </li>`).join('\n          ')}
         </ol>
       </div>
